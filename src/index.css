@@ -1,0 +1,113 @@
+@import url("https://fonts.googleapis.com/css2?family=Sintony:wght@400;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fauna+One&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sintony: "Sintony", sans-serif;
+  --font-fauna-one: "Fauna One", serif;
+
+  --color-text: #fff6f6;
+  --color-error: #db1a1a;
+  --color-success: #48a111;
+  --color-primary: #ff8c00;
+  --color-secondary: #fe9ec7;
+  --color-accent: #81a6c6;
+  --color-accent-soft: #03aed2;
+  --color-accent2: #4672fe;
+  --color-shade: #aacddc;
+  --color-farewell-msg: #7a5ea7;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    color: var(--color-text);
+    font-family: var(--font-sintony);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-fauna-one font-extrabold;
+  }
+}
+
+@layer components {
+  .status-section {
+    @apply flex flex-col items-center py-2 justify-center gap-2.5 mb-3 w-full max-w-80 rounded-xl;
+  }
+  .game-won {
+    @apply shadow-md shadow-lime-300 bg-success;
+  }
+  .game-lost {
+    @apply shadow-md shadow-orange-400 bg-error;
+  }
+  .farewell-msg {
+    @apply shadow-md shadow-purple-400 bg-farewell-msg;
+  }
+  .btn-primary {
+    @apply px-10 py-2 text-black font-bold rounded-xl transition-all duration-300 bg-accent-soft;
+  }
+  .btn-primary:hover {
+    cursor: pointer;
+    background: var(--color-accent2);
+    transform: translateY(-2px);
+  }
+  .guessed-letters {
+    @apply flex justify-center items-center h-10 w-10 bg-accent text-lg text-black font-extrabold border-2 border-b-text;
+  }
+  .keyboard-btn {
+    @apply bg-gray-800 text-white px-3 py-1 border rounded-sm cursor-pointer disabled:cursor-not-allowed disabled:opacity-10;
+  }
+  span.chip {
+    @apply py-1 px-2 rounded-md text-sm relative;
+  }
+  span.chip.lost::before {
+    content: "💀";
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    font-size: 0.85rem;
+    top: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+}
+
+@layer utilities {
+  @keyframes shake {
+    0% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-8px);
+    }
+    50% {
+      transform: translateX(8px);
+    }
+    75% {
+      transform: translateX(-8px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+}
